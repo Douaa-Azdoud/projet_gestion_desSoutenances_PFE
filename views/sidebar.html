@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salles</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+        
+    <style>
+        .sidebar {
+            
+            position: fixed;      /* reste en place */
+            top: 0;
+            left: 0;
+            height: 100vh;        /* hauteur = écran entier */
+            width: 250px;         /* adapte selon ton design */
+            overflow-y: auto; 
+            background-color:#23242c;
+        }
+
+        .sidebar-section {
+            color :rgb(89, 89, 114);
+            padding: 1rem;
+        }
+
+        .sidebar-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            font-family: 'Syne', sans-serif;
+            padding: 1rem;
+        }
+
+        .sidebar-sub {
+            font-size: 0.9rem;
+            color: #4a4b4b;
+            margin-bottom: 1rem;
+            font-family: 'DM Sans', sans-serif;
+            padding: 0 1rem;
+        }
+
+        .nav-item-s {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: #fff;
+            text-decoration: none;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .nav-item-s:hover,
+        .nav-item-s.active {
+            background-color: #375e69;
+            border-radius: 15px;
+            width: 70%;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ══════════════════════════════════════
+     SIDEBAR
+══════════════════════════════════════ -->
+<div class="sidebar">
+    <div class="sidebar-logo"><i class="bi bi-mortarboard-fill"></i> GestPFE</div>
+    <div class="sidebar-sub">Gestion des soutenances</div>
+
+    <!-- Dashboard -->
+    <a href="index.php?controller=dashboard" 
+       class="nav-item-s <?= ($page==='dashboard') ? 'active' : '' ?>">
+        <i class="bi bi-speedometer2"></i> Dashboard
+    </a>
+
+    <!-- ── Étudiants ── -->
+    <div class="sidebar-section" >Étudiants</div>
+    <a href="index.php?controller=etudiant&page=liste_etudiants" 
+       class="nav-item-s ?= ($controller==='etudiant' && $page==='liste_etudiants') ? 'active':'' ?>">
+        <i class="bi bi-list-ul"></i> Liste des étudiants
+    </a>
+    <a href="index.php?controller=etudiant&page=ajouter_etudiant" 
+       class="nav-item-s ?= ($controller==='etudiant' && $page==='ajouter_etudiant') ? 'active':'' ?>">
+        <i class="bi bi-person-plus"></i> Ajouter un étudiant
+    </a>
+    <a href="index.php?controller=etudiant&page=importer_etudiants" 
+       class="nav-item-s ?= ($controller==='etudiant' && $page==='importer_etudiants') ? 'active':'' ?>">
+        <i class="bi bi-file-earmark-excel"></i> Importer le fichier Excel
+    </a>
+
+    <!-- ── Professeurs ── -->
+    <div class="sidebar-section" >Professeur</div>
+    <a href="index.php?controller=liste_prof" class="nav-item-s">
+        <i class="bi bi-person-badge"></i> Liste des professeurs
+    </a>
+
+
+    <!-- ── Salles ── -->
+    <div class="sidebar-section">Salles</div>
+    <a href="index.php?controller=salle&page=liste" 
+       class="nav-item-s ?= ($controller==='salle' && $page==='liste') ? 'active':'' ?>">
+        <i class="bi bi-list-ul"></i> Liste des salles
+    </a>
+    <a href="index.php?controller=salle&page=ajouter" 
+       class="nav-item-s ?= ($controller==='salle' && $page==='ajouter') ? 'active':'' ?>">
+        <i class="bi bi-building-add"></i> Ajouter une salle
+    </a>
+    <a href="index.php?controller=salle&page=disponible" 
+       class="nav-item-s ?= ($controller==='salle' && $page==='disponible') ? 'active':'' ?>">
+        <i class="bi bi-calendar-check"></i> Salles disponibles
+    </a>
+
+    
+    
+   
+    <div class="sidebar-section">Procès-verbaux</div>
+    <a href="index.php?controller=pv&page=index" 
+       class="nav-item-s ?= ($controller==='soutenance' && $page==='liste') ? 'active':'' ?>">
+        <i class="bi bi-calendar-event"></i> PV par encadrant
+    </a>
+
+    <div class="sidebar-section">Verificateur</div>
+    <a href="index.php?controller=verificateur"
+       class="nav-item-s <?= ($controller ?? '') === 'configuration' ? 'active' : '' ?>">
+        <i class="bi bi-gear"></i> Rapport de vérification
+    </a>
+
+
+    
+</div>
+
+
+</body>
+</html>

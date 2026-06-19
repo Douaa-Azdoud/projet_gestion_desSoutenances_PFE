@@ -1,0 +1,74 @@
+<?php
+require_once ($_SERVER['DOCUMENT_ROOT'].'/projetweb/views/sidebar.html');
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="/projetweb/views/css/bootstrap.min.css" rel="stylesheet"></link>
+    <link href="/projetweb/views/style.css" rel="stylesheet"></link>
+
+    <script src="/projetweb/views/js/bootstrap.bundle.min.js"></script>
+    <title>Liste des etudiants</title>
+</head>
+<body class="bg-light">
+    <div class="main-content">
+        <h2 class="form-title"> Liste Des Etudiants </h2>
+        <form action="/projetweb/index.php?controller=etudiant&page=liste_etudiants" method="get">
+            <input type="hidden" name="controller" value="etudiant">
+            <input type="hidden" name="page" value="liste_etudiants">
+            <div class="mb-3 d-flex align-items-center gap-3">
+                <label for="filiere" class="form-label mb-0">Filtrer par filière :</label>
+                    <select name="filiere" id="filiere" class="form-select w-auto" onchange="this.form.submit()">
+                        <option value="">Toutes les filières</option>
+                        <?php foreach($filieres as $f): ?>
+                            <option value="<?= $f ?>" <?= (isset($_GET['filiere']) && $_GET['filiere']==$f) ? 'selected' : '' ?>>
+                                <?= $f ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+             </div>
+        </form>
+        <?php if (empty($etudiants)): ?>
+            <div class="alert alert-warning">Aucun étudiant trouvé </div>
+        <?php else :?>
+            <table class="table table-striped table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>CNE</th>
+                        <th>NOM</th>
+                        <th>PRENOM</th>
+                        <th>Email Personnel</th>
+                        <th>Email Académique</th>
+                        <th>Filière</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($etudiants as $etudiant): ?>
+                    <tr>
+                        <td><?= $etudiant['CNE']?></td>
+                        <td><?= $etudiant['nom']?></td>
+                        <td><?= $etudiant['prenom']?></td>
+                        <td><?= $etudiant['email_perso']?></td>
+                        <td><?= $etudiant['email_pro']?></td>
+                        <td><?= $etudiant['filiere']?></td>
+                        <td class="text-center">
+                            <a href="/projetweb/index.php?controller=etudiant&page=afficher_modifier&id=<?= $etudiant['id_etudiant'];?>" class="btn btn-warning btn-sm"><i class="bi bi-pencil"></i></a>
+                            <a href="/projetweb/index.php?controller=etudiant&page=supprimer_etudiant&id=<?= $etudiant['id_etudiant'];?>" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></a>
+
+                        </td>
+                    </tr>
+                    <?php endforeach; ?>
+                </tbody>
+
+            </table>
+            <?php endif; ?>
+
+
+    </div>
+
+    
+</body>
+</html>
